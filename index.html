@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confidence Odogwu — Data Engineer</title>
+<meta name="description" content="Data engineering portfolio: ELT pipelines, warehouse modeling, data quality and observability.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B1220;
+    --surface: #121B2E;
+    --surface-alt: #16233A;
+    --border: #263252;
+    --text: #EAF0F7;
+    --muted: #8CA3C4;
+    --accent: #3DDC97;
+    --accent-dim: #1F4A3A;
+    --warn: #F2A93B;
+    --warn-dim: #4A3A1C;
+    --display: 'Space Grotesk', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --body: 'Inter', sans-serif;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:var(--body); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{ color:inherit; }
+  .wrap{ max-width:920px; margin:0 auto; padding:0 24px; }
+  .eyebrow{
+    font-family:var(--mono); font-size:12.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent); margin:0 0 14px 0;
+  }
+  /* ---------- HERO ---------- */
+  header.hero{ padding:88px 0 64px 0; border-bottom:1px solid var(--border); }
+  h1{
+    font-family:var(--display); font-weight:700; font-size:clamp(34px,5.4vw,54px);
+    margin:0 0 6px 0; letter-spacing:-0.01em;
+  }
+  .role{ font-family:var(--display); font-size:19px; color:var(--muted); margin:0 0 26px 0; font-weight:500;}
+  .lede{ max-width:560px; color:var(--muted); font-size:16.5px; margin:0 0 34px 0; }
+  .contact-row{ display:flex; flex-wrap:wrap; gap:10px 18px; font-family:var(--mono); font-size:13.5px; }
+  .contact-row a{ text-decoration:none; color:var(--text); border-bottom:1px solid var(--border); padding-bottom:2px; }
+  .contact-row a:hover{ border-color:var(--accent); color:var(--accent); }
+
+  /* ---------- PIPELINE DIAGRAM ---------- */
+  .pipeline{ margin-top:56px; }
+  .pipeline-row{ display:flex; align-items:stretch; gap:0; overflow-x:auto; padding-bottom:6px; }
+  .stage{
+    flex:1 1 0; min-width:150px; background:var(--surface); border:1px solid var(--border);
+    border-radius:10px; padding:16px 16px 14px 16px; position:relative;
+  }
+  .stage + .stage{ margin-left:22px; }
+  .stage-label{ font-family:var(--mono); font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .stage-name{ font-family:var(--display); font-weight:600; font-size:15.5px; margin-top:6px; }
+  .stage-meta{ font-family:var(--mono); font-size:11.5px; color:var(--accent); margin-top:10px; display:flex; align-items:center; gap:6px;}
+  .dot{ width:7px; height:7px; border-radius:50%; background:var(--accent); display:inline-block; flex:none; }
+  .connector{
+    position:absolute; top:50%; right:-22px; width:22px; height:1px; background:var(--border);
+  }
+  .connector::after{
+    content:''; position:absolute; right:0; top:-3px; width:0; height:0;
+    border-top:3px solid transparent; border-bottom:3px solid transparent; border-left:5px solid var(--border);
+  }
+  .stage:last-child .connector{ display:none; }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding:64px 0; border-bottom:1px solid var(--border); }
+  section:last-of-type{ border-bottom:none; }
+  h2{ font-family:var(--display); font-size:26px; margin:0 0 8px 0; }
+  .section-lede{ color:var(--muted); font-size:15.5px; margin:0 0 36px 0; max-width:560px; }
+
+  .card{
+    background:var(--surface); border:1px solid var(--border); border-radius:14px;
+    padding:28px 28px 26px 28px; margin-bottom:22px;
+  }
+  .card-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:16px; flex-wrap:wrap; }
+  .card h3{ font-family:var(--display); font-size:20px; margin:0; }
+  .card-link{
+    font-family:var(--mono); font-size:12.5px; color:var(--accent); text-decoration:none;
+    border:1px solid var(--accent-dim); background:var(--accent-dim); padding:6px 12px; border-radius:20px;
+    white-space:nowrap;
+  }
+  .card-link:hover{ background:var(--accent); color:#08251A; }
+  .card p.desc{ color:var(--muted); font-size:15px; margin:14px 0 20px 0; }
+
+  .stat-row{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:18px; }
+  .stat{
+    font-family:var(--mono); font-size:12.5px; background:var(--surface-alt); border:1px solid var(--border);
+    padding:7px 12px; border-radius:8px; color:var(--text);
+  }
+  .stat b{ color:var(--accent); }
+  .stat.warn{ border-color:var(--warn-dim); }
+  .stat.warn b{ color:var(--warn); }
+
+  .tag-row{ display:flex; flex-wrap:wrap; gap:8px; }
+  .tag{ font-family:var(--mono); font-size:11.5px; color:var(--muted); border:1px solid var(--border); padding:4px 10px; border-radius:6px; }
+
+  .finding{
+    margin-top:18px; padding:14px 16px; background:var(--warn-dim); border:1px solid #6b5227;
+    border-radius:8px; font-size:13.5px; color:#F4D9A8;
+  }
+  .finding b{ color:var(--warn); }
+
+  /* ---------- RANGE (secondary) ---------- */
+  .chip-grid{ display:flex; flex-wrap:wrap; gap:12px; }
+  .chip{
+    display:block; text-decoration:none; background:var(--surface); border:1px solid var(--border);
+    border-radius:10px; padding:14px 16px; flex:1 1 240px; min-width:240px;
+  }
+  .chip:hover{ border-color:var(--muted); }
+  .chip-name{ font-family:var(--display); font-weight:600; font-size:14.5px; color:var(--text); }
+  .chip-desc{ font-family:var(--body); font-size:12.5px; color:var(--muted); margin-top:5px; }
+
+  footer{ padding:48px 0 64px 0; }
+  footer .contact-row{ margin-bottom:10px; }
+  footer .fineprint{ color:var(--muted); font-size:12.5px; font-family:var(--mono); }
+
+  @media (max-width:640px){
+    .pipeline-row{ flex-direction:column; }
+    .stage + .stage{ margin-left:0; margin-top:22px; }
+    .connector{ display:none; }
+  }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Data Engineer · Lagos, Nigeria</p>
+    <h1>Confidence Odogwu</h1>
+    <p class="role">Pipelines, warehouses, and the data quality checks that keep them honest.</p>
+    <p class="lede">I build the infrastructure underneath analytics, forecasting, and reporting: ELT pipelines that don't fall over, warehouse models that don't need explaining twice, and data quality tests that catch problems before a dashboard does.</p>
+    <div class="contact-row">
+      <a href="mailto:confidenceodogwu2@gmail.com">confidenceodogwu2@gmail.com</a>
+      <a href="https://linkedin.com/in/confidenceodogwu" target="_blank" rel="noopener">linkedin.com/in/confidenceodogwu</a>
+      <a href="https://github.com/Confidence20" target="_blank" rel="noopener">github.com/Confidence20</a>
+    </div>
+
+    <div class="pipeline">
+      <div class="pipeline-row">
+        <div class="stage">
+          <div class="connector"></div>
+          <div class="stage-label">Source</div>
+          <div class="stage-name">Raw operational data</div>
+          <div class="stage-meta"><span class="dot"></span>300,000 orders</div>
+        </div>
+        <div class="stage">
+          <div class="connector"></div>
+          <div class="stage-label">Staging</div>
+          <div class="stage-name">Cleaned, typed models</div>
+          <div class="stage-meta"><span class="dot"></span>5 models</div>
+        </div>
+        <div class="stage">
+          <div class="connector"></div>
+          <div class="stage-label">Warehouse</div>
+          <div class="stage-name">Star-schema marts</div>
+          <div class="stage-meta"><span class="dot"></span>22/22 tests pass</div>
+        </div>
+        <div class="stage">
+          <div class="stage-label">Delivered to</div>
+          <div class="stage-name">Ops · Finance · ML</div>
+          <div class="stage-meta"><span class="dot"></span>3 stakeholder marts</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="work">
+    <p class="eyebrow">Selected work</p>
+    <h2>Two projects, built to run, not just to read</h2>
+    <p class="section-lede">Both execute end to end from a single command. No mock data pretending to be a pipeline.</p>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>Delivery Ops Data Platform</h3>
+        <a class="card-link" href="https://github.com/Confidence20/delivery-ops-data-platform" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </div>
+      <p class="desc">An end-to-end ELT pipeline for food-delivery operational data. Raw orders, riders, restaurants, and payments flow through a staging layer into a star-schema warehouse, with a dependency-aware model runner, automated data quality gating, and observability logging on every run.</p>
+      <div class="stat-row">
+        <span class="stat"><b>300,000</b> orders processed</span>
+        <span class="stat"><b>13</b> dbt-style models</span>
+        <span class="stat"><b>22/22</b> data quality tests passing</span>
+        <span class="stat"><b>204x</b> query speedup after indexing</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">dbt-style modeling</span>
+        <span class="tag">Airflow (reference DAG)</span><span class="tag">Query optimization</span>
+      </div>
+      <div class="finding"><b>Honest finding, not a highlight reel:</b> one index made a query 2.5x slower. Documented and diagnosed in the README, not hidden, because that's the more useful lesson.</div>
+    </div>
+
+    <div class="card">
+      <div class="card-top">
+        <h3>Data Quality &amp; Observability Framework</h3>
+        <a class="card-link" href="https://github.com/Confidence20/data-quality-observability-framework" target="_blank" rel="noopener">View on GitHub &rarr;</a>
+      </div>
+      <p class="desc">A small, reusable framework for declaring data expectations against any table and scoring the result. Built standalone, then plugged directly into the Delivery Ops warehouse to validate a real 300,000-row production-style table live.</p>
+      <div class="stat-row">
+        <span class="stat"><b>9/9</b> unit tests passing</span>
+        <span class="stat"><b>7/7</b> checks passed on live 300K-row table</span>
+        <span class="stat">Z-score based volume anomaly detection</span>
+      </div>
+      <div class="tag-row">
+        <span class="tag">Python</span><span class="tag">pandas</span><span class="tag">numpy</span>
+        <span class="tag">Declarative data contracts</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="range">
+    <p class="eyebrow">Also built</p>
+    <h2>The same rigor, applied to health-GIS analytics</h2>
+    <p class="section-lede">Spatial statistics and geospatial accessibility modeling for public health, built with the same emphasis on tested, documented, runnable code.</p>
+    <div class="chip-grid">
+      <a class="chip" href="https://github.com/Confidence20/malaria-hotspot-detection" target="_blank" rel="noopener">
+        <div class="chip-name">Malaria Hotspot Detection</div>
+        <div class="chip-desc">Moran's I &amp; Getis-Ord Gi* spatial statistics for disease surveillance</div>
+      </a>
+      <a class="chip" href="https://github.com/Confidence20/healthcare-accessibility-2sfca" target="_blank" rel="noopener">
+        <div class="chip-name">Healthcare Accessibility (2SFCA)</div>
+        <div class="chip-desc">Access-desert modeling for health facility siting decisions</div>
+      </a>
+      <a class="chip" href="https://github.com/Confidence20/environmental-health-dashboard" target="_blank" rel="noopener">
+        <div class="chip-name">Environmental Health Risk Index</div>
+        <div class="chip-desc">Composite risk scoring exported to a Power BI-ready pipeline</div>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <div class="contact-row">
+      <a href="mailto:confidenceodogwu2@gmail.com">confidenceodogwu2@gmail.com</a>
+      <a href="https://linkedin.com/in/confidenceodogwu" target="_blank" rel="noopener">linkedin.com/in/confidenceodogwu</a>
+      <a href="https://github.com/Confidence20" target="_blank" rel="noopener">github.com/Confidence20</a>
+    </div>
+    <p class="fineprint">Built and deployed by Confidence Odogwu.</p>
+  </footer>
+</div>
+
+</body>
+</html>
